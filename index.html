@@ -729,6 +729,67 @@
     </div>
   </div>
 
+  <!-- SDG IMPACT SECTION -->
+  <div class="panel" style="margin-bottom:24px;">
+    <div class="panel-header">
+      <div>
+        <div class="panel-title">Independent SDG Impact Metrics</div>
+        <div class="panel-sub">Source: Sustainable Platform · Calculated 13 Apr 2026 · Unscaled contribution totals 54.8%</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span style="font-size:10px;color:var(--text-muted);letter-spacing:0.1em;">CLIMATE ALIGNMENT</span>
+        <span style="background:rgba(0,230,118,0.15);border:1px solid var(--green-dim);color:var(--green);font-size:10px;padding:3px 10px;border-radius:2px;letter-spacing:0.1em;">✦ Category A — 1.5°C Aligned</span>
+      </div>
+    </div>
+    <div style="padding:24px 20px 8px;">
+      <!-- SDG Bars -->
+      <div id="sdgChart" style="display:flex;align-items:flex-end;gap:6px;height:160px;padding-bottom:8px;overflow-x:auto;min-width:0;"></div>
+      <div style="font-size:9px;color:var(--text-muted);margin-top:10px;letter-spacing:0.08em;">
+        Note: SDG chart values are scaled to 100%. The unscaled contribution totals 54.8%.
+      </div>
+    </div>
+    <!-- Climate Alignment Bar -->
+    <div style="padding:16px 20px 20px;border-top:1px solid var(--border);margin-top:8px;">
+      <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--text);margin-bottom:14px;">Alignment to Climate Change Scenarios</div>
+      <div style="position:relative;">
+        <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text-muted);letter-spacing:0.1em;margin-bottom:6px;">
+          <span>1.5°C</span><span>2°C</span><span>2°C–4°C</span><span>&gt;4°C</span>
+        </div>
+        <div style="height:10px;background:linear-gradient(90deg,var(--green) 0%,#b2ff59 25%,var(--amber) 50%,var(--red) 100%);border-radius:5px;position:relative;">
+          <div style="position:absolute;left:8%;top:-6px;width:2px;height:22px;background:white;border-radius:2px;box-shadow:0 0 8px rgba(255,255,255,0.8);"></div>
+          <div style="position:absolute;left:calc(8% - 20px);top:-28px;font-size:9px;color:var(--green);font-family:'Syne',sans-serif;font-weight:700;white-space:nowrap;">▼ Capgemini</div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:14px;flex-wrap:wrap;">
+          <span style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--text-muted)"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);display:inline-block"></span>Category A — 1.5°C</span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--text-muted)"><span style="width:10px;height:10px;border-radius:50%;background:#b2ff59;display:inline-block"></span>Category B — 2°C</span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--text-muted)"><span style="width:10px;height:10px;border-radius:50%;background:var(--amber);display:inline-block"></span>Category C — 2–4°C</span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--text-muted)"><span style="width:10px;height:10px;border-radius:50%;background:var(--red);display:inline-block"></span>Category D — &gt;4°C</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SDG IMPACT SECTION -->
+  <div class="panel" style="margin-bottom:24px;">
+    <div class="panel-header">
+      <div>
+        <div class="panel-title">Independent SDG Impact Metrics</div>
+        <div class="panel-sub">Scaled to 100% · Unscaled contribution total: 54.8% · Source: Sustainable Platform, 13 Apr 2026</div>
+      </div>
+      <div style="font-size:10px;color:var(--text-muted);letter-spacing:0.1em">17 UN GOALS TRACKED</div>
+    </div>
+    <div style="padding:20px 20px 10px;">
+      <div style="overflow-x:auto;">
+        <svg id="sdgChart" width="100%" viewBox="0 0 1100 320" preserveAspectRatio="xMidYMid meet" style="display:block;"></svg>
+      </div>
+      <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;" id="sdgLegend"></div>
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+        <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--text);margin-bottom:12px;">Alignment to Climate Change Scenarios</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;" id="climateScenarios"></div>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <div>CAPGEMINI SE &nbsp;·&nbsp; ESG AUDIT DASHBOARD &nbsp;·&nbsp; FY2024 &nbsp;·&nbsp; CONFIDENTIAL</div>
     <div class="footer-brand">Powered by <span>ESG Intelligence Platform</span></div>
@@ -949,7 +1010,174 @@ function drawRadar() {
 }
 drawRadar();
 
-// Footer date
+// SDG Chart
+const sdgs = [
+  {num:1,label:"No Poverty",color:"#e5243b",val:2.8},
+  {num:2,label:"Zero Hunger",color:"#dda63a",val:3.1},
+  {num:3,label:"Good Health",color:"#4c9f38",val:5.2},
+  {num:4,label:"Quality Education",color:"#c5192d",val:13.8},
+  {num:5,label:"Gender Equality",color:"#ff3a21",val:8.5},
+  {num:6,label:"Clean Water",color:"#26bde2",val:3.0},
+  {num:7,label:"Clean Energy",color:"#fcc30b",val:10.4},
+  {num:8,label:"Decent Work",color:"#a21942",val:7.5},
+  {num:9,label:"Industry & Innovation",color:"#fd6925",val:13.2},
+  {num:10,label:"Reduced Inequalities",color:"#dd1367",val:7.8},
+  {num:11,label:"Sustainable Cities",color:"#fd9d24",val:14.2},
+  {num:12,label:"Responsible Consumption",color:"#bf8b2e",val:2.1},
+  {num:13,label:"Climate Action",color:"#3f7e44",val:8.8},
+  {num:14,label:"Life Below Water",color:"#0a97d9",val:1.2},
+  {num:15,label:"Life on Land",color:"#56c02b",val:2.4},
+  {num:16,label:"Peace & Justice",color:"#00689d",val:6.8},
+  {num:17,label:"Partnerships",color:"#19486a",val:9.0},
+];
+const maxVal = Math.max(...sdgs.map(s=>s.val));
+const chartEl = document.getElementById('sdgChart');
+sdgs.forEach(s=>{
+  const barH = Math.round((s.val/maxVal)*130);
+  const col = document.createElement('div');
+  col.style.cssText=`display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:36px;cursor:pointer;`;
+  col.title=`SDG ${s.num}: ${s.label} — ${s.val}%`;
+  col.innerHTML=`
+    <div style="font-size:8px;color:${s.color};font-family:'Syne',sans-serif;font-weight:700;">${s.val}%</div>
+    <div style="width:100%;height:${barH}px;background:${s.color};border-radius:3px 3px 0 0;opacity:0.85;transition:opacity 0.2s;min-height:4px;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85"></div>
+    <div style="width:28px;height:28px;background:${s.color};border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;font-family:'Syne',sans-serif;font-weight:800;color:white;flex-shrink:0;">${s.num}</div>
+  `;
+  chartEl.appendChild(col);
+});
+
+// SDG DATA — scaled values from chart image
+const sdgData = [
+  {id:1, label:"No Poverty",          color:"#e5243b", val:4.2},
+  {id:2, label:"Zero Hunger",         color:"#dda63a", val:3.1},
+  {id:3, label:"Good Health",         color:"#4c9f38", val:13.8},
+  {id:4, label:"Quality Education",   color:"#c5192d", val:8.5},
+  {id:5, label:"Gender Equality",     color:"#ff3a21", val:7.6},
+  {id:6, label:"Clean Water",         color:"#26bde2", val:3.8},
+  {id:7, label:"Clean Energy",        color:"#fcc30b", val:10.5},
+  {id:8, label:"Decent Work",         color:"#a21942", val:8.2},
+  {id:9, label:"Industry & Innov.",   color:"#fd6925", val:7.9},
+  {id:10,label:"Reduced Inequal.",    color:"#dd1367", val:3.2},
+  {id:11,label:"Sustainable Cities",  color:"#fd9d24", val:14.0},
+  {id:12,label:"Responsible Consump.",color:"#bf8b2e", val:2.1},
+  {id:13,label:"Climate Action",      color:"#3f7e44", val:8.8},
+  {id:14,label:"Life Below Water",    color:"#0a97d9", val:2.4},
+  {id:15,label:"Life on Land",        color:"#56c02b", val:3.0},
+  {id:16,label:"Peace & Justice",     color:"#00689d", val:6.5},
+  {id:17,label:"Partnerships",        color:"#19486a", val:7.4},
+];
+
+function drawSDGChart() {
+  const svg = document.getElementById('sdgChart');
+  const W=1100, H=320, padL=40, padR=10, padT=20, padB=90;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const maxVal = 15;
+  const barW = chartW / sdgData.length;
+  const gap = barW * 0.2;
+
+  // Grid lines
+  [0,5,10,15].forEach(v => {
+    const y = padT + chartH - (v/maxVal)*chartH;
+    const line = document.createElementNS("http://www.w3.org/2000/svg","line");
+    line.setAttribute("x1",padL); line.setAttribute("x2",W-padR);
+    line.setAttribute("y1",y); line.setAttribute("y2",y);
+    line.setAttribute("stroke","rgba(30,51,40,0.7)"); line.setAttribute("stroke-width","1");
+    if(v>0) line.setAttribute("stroke-dasharray","3,4");
+    svg.appendChild(line);
+    const lbl = document.createElementNS("http://www.w3.org/2000/svg","text");
+    lbl.setAttribute("x",padL-4); lbl.setAttribute("y",y+4);
+    lbl.setAttribute("fill","rgba(61,102,73,0.9)"); lbl.setAttribute("font-size","9");
+    lbl.setAttribute("text-anchor","end"); lbl.textContent=v+"%";
+    svg.appendChild(lbl);
+  });
+
+  // Y-axis label
+  const yLabel = document.createElementNS("http://www.w3.org/2000/svg","text");
+  yLabel.setAttribute("x",10); yLabel.setAttribute("y",H/2);
+  yLabel.setAttribute("fill","rgba(61,102,73,0.8)"); yLabel.setAttribute("font-size","9");
+  yLabel.setAttribute("text-anchor","middle");
+  yLabel.setAttribute("transform",`rotate(-90,10,${H/2})`);
+  yLabel.textContent="SDG Contribution %";
+  svg.appendChild(yLabel);
+
+  sdgData.forEach((s,i) => {
+    const x = padL + i*barW + gap/2;
+    const bw = barW - gap;
+    const bh = (s.val/maxVal)*chartH;
+    const y = padT + chartH - bh;
+
+    // Glow rect
+    const glow = document.createElementNS("http://www.w3.org/2000/svg","rect");
+    glow.setAttribute("x",x-2); glow.setAttribute("y",y-2);
+    glow.setAttribute("width",bw+4); glow.setAttribute("height",bh+4);
+    glow.setAttribute("rx","3"); glow.setAttribute("fill",s.color);
+    glow.setAttribute("opacity","0.15");
+    svg.appendChild(glow);
+
+    // Bar
+    const rect = document.createElementNS("http://www.w3.org/2000/svg","rect");
+    rect.setAttribute("x",x); rect.setAttribute("y",y);
+    rect.setAttribute("width",bw); rect.setAttribute("height",bh);
+    rect.setAttribute("rx","2"); rect.setAttribute("fill",s.color);
+    rect.setAttribute("opacity","0.9");
+    svg.appendChild(rect);
+
+    // Value label
+    const vLbl = document.createElementNS("http://www.w3.org/2000/svg","text");
+    vLbl.setAttribute("x",x+bw/2); vLbl.setAttribute("y",y-4);
+    vLbl.setAttribute("fill",s.color); vLbl.setAttribute("font-size","8");
+    vLbl.setAttribute("text-anchor","middle"); vLbl.setAttribute("font-weight","bold");
+    vLbl.textContent=s.val+"%";
+    svg.appendChild(vLbl);
+
+    // SDG number box
+    const boxX = x; const boxY = padT+chartH+8; const boxSize = bw;
+    const box = document.createElementNS("http://www.w3.org/2000/svg","rect");
+    box.setAttribute("x",boxX); box.setAttribute("y",boxY);
+    box.setAttribute("width",boxSize); box.setAttribute("height",boxSize*0.7);
+    box.setAttribute("rx","2"); box.setAttribute("fill",s.color);
+    svg.appendChild(box);
+    const numLbl = document.createElementNS("http://www.w3.org/2000/svg","text");
+    numLbl.setAttribute("x",boxX+boxSize/2); numLbl.setAttribute("y",boxY+boxSize*0.7*0.65);
+    numLbl.setAttribute("fill","#fff"); numLbl.setAttribute("font-size","10");
+    numLbl.setAttribute("font-weight","bold"); numLbl.setAttribute("text-anchor","middle");
+    numLbl.textContent=s.id;
+    svg.appendChild(numLbl);
+  });
+}
+drawSDGChart();
+
+// SDG Legend
+const legend = document.getElementById('sdgLegend');
+sdgData.forEach(s => {
+  const item = document.createElement('div');
+  item.style.cssText='display:flex;align-items:center;gap:5px;font-size:9px;color:rgba(122,170,138,0.8);white-space:nowrap;';
+  item.innerHTML=`<span style="width:8px;height:8px;border-radius:1px;background:${s.color};flex-shrink:0;display:inline-block;"></span>${s.id}. ${s.label}`;
+  legend.appendChild(item);
+});
+
+// Climate scenarios
+const scenarios = [
+  {temp:"1.5°C",label:"Paris Aligned",color:"var(--green)",desc:"Category A — Best in class alignment"},
+  {temp:"2°C",label:"Aligned",color:"#b2ff59",desc:"Category B — Moderate alignment"},
+  {temp:"2°C–4°C",label:"Partially Aligned",color:"var(--amber)",desc:"Category C — Improvement needed"},
+  {temp:">4°C",label:"Not Aligned",color:"var(--red)",desc:"Category D — Significant gap"},
+];
+const climDiv = document.getElementById('climateScenarios');
+scenarios.forEach((sc,i) => {
+  const div = document.createElement('div');
+  div.style.cssText=`background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:14px;position:relative;overflow:hidden;`;
+  div.innerHTML=`
+    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:${sc.color};"></div>
+    <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:${sc.color};margin-bottom:4px;">${sc.temp}</div>
+    <div style="font-size:10px;font-weight:600;color:var(--text);letter-spacing:0.1em;margin-bottom:4px;text-transform:uppercase;">${sc.label}</div>
+    <div style="font-size:9px;color:var(--text-muted);">${sc.desc}</div>
+    ${i===0?'<div style="margin-top:8px;font-size:9px;color:var(--green);letter-spacing:0.1em;">✓ CAPGEMINI TRAJECTORY</div>':''}
+  `;
+  climDiv.appendChild(div);
+});
+
+
 document.getElementById('footerDate').textContent = 'Generated: ' + new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
 </script>
 </body>
